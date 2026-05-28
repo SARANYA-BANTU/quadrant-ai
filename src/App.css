@@ -1,0 +1,280 @@
+/* ── Global Reset ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: #0f0f0f;
+  color: #f0f0f0;
+}
+
+/* ── App Wrapper ── */
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 20px;
+}
+
+/* ── Header / Input Section ── */
+.task-input-container {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+  line-height: 35px;
+}
+
+.app-subtitle {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.task-input {
+  flex: 2;
+  min-width: 220px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+  background: #1a1a1a;
+  color: #f0f0f0;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.task-input:focus {
+  border-color: #6366f1;
+}
+
+.date-input {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+  background: #1a1a1a;
+  color: #f0f0f0;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.submit-btn {
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-text {
+  color: #f87171;
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+/* ── Spinner ── */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Quadrant Board ── */
+.quadrant-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Individual Quadrant ── */
+.quadrant {
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #222;
+  background: #141414;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Scrollbar styling */
+.quadrant::-webkit-scrollbar {
+  width: 4px;
+}
+.quadrant::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+.q1 { border-top: 3px solid #f87171; }
+.q2 { border-top: 3px solid #facc15; }
+.q3 { border-top: 3px solid #60a5fa; }
+.q4 { border-top: 3px solid #6b7280; }
+
+.quadrant-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.quadrant-header h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex: 1;
+  color: #ddd;
+}
+
+.task-count {
+  background: #222;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.empty-text {
+  color: #333;
+  font-size: 0.82rem;
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* ── Task Card ── */
+.task-card {
+  background: #1c1c1c;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #252525;
+  transition: opacity 0.2s;
+}
+
+.task-card.completed {
+  opacity: 0.4;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.task-text {
+  font-size: 0.87rem;
+  line-height: 1.4;
+  flex: 1;
+  word-break: break-word;
+}
+
+.task-card.completed .task-text {
+  text-decoration: line-through;
+  color: #555;
+}
+
+.card-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  padding: 2px;
+  transition: color 0.2s;
+}
+
+.icon-btn:hover { color: #f0f0f0; }
+.icon-btn.delete:hover { color: #f87171; }
+
+.card-bottom {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.deadline {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+.urgency {
+  font-size: 0.75rem;
+  color: #a855f7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  html, body {
+    overflow: auto;
+  }
+
+  .app {
+    height: auto;
+  }
+
+  .quadrant-board {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .quadrant {
+    min-height: 180px;
+  }
+
+  .app-title {
+    font-size: 1.6rem;
+  }
+}
